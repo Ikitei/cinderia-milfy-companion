@@ -12,10 +12,9 @@
 
 ### Особенности
 
-- В главном меню Милфи скрыта. После смерти героя она снова появляется рядом с ним, когда он возвращается в игру.
 - Милфи ходит и бегает в восьми направлениях. Когда она останавливается, то продолжает смотреть в сторону движения.
 - Над Милфи видна полоска здоровья. Через 4 секунды после падения она встаёт с полным запасом здоровья (60 HP) и получает секунду неуязвимости.
-- Множитель урона Милфи — ×2.
+- Урон Милфи зависит от атаки героя. Если игра не передаёт её значение, Милфи наносит 12 единиц урона за удар.
 
 ### Управление
 
@@ -54,10 +53,9 @@ This is a fan-made mod with no affiliation with the developers of Cinderia.
 
 ### Features
 
-- Milfy stays hidden in the main menu. If your hero dies, she reappears beside them when they return to the game.
 - She walks and runs in eight directions and keeps facing the same way when she stops.
 - A health bar above Milfy shows her HP. When knocked down, she gets back up after four seconds with full health (60 HP) and one second of invulnerability.
-- Milfy has a ×2 damage multiplier.
+- Milfy's damage scales with the hero's attack. If that stat is unavailable, she deals 12 damage per hit.
 
 ### Controls
 
