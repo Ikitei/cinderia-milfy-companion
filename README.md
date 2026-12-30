@@ -27,7 +27,7 @@
 
 ### Установка
 
-Понадобятся **Cinderia** и **BepInEx**. Скачайте [CinderiaMilfyCompanion.zip](https://github.com/Ikitei/cinderia-milfy-companion/releases/download/v0.1.0/CinderiaMilfyCompanion.zip) и положите архив целиком в папку `Mods` в каталоге игры. Из него мод читает спрайты.
+Понадобятся **Cinderia** и **[BepInEx](https://github.com/BepInEx/BepInEx)**. Скачайте [CinderiaMilfyCompanion.zip](https://github.com/Ikitei/cinderia-milfy-companion/releases/download/v0.1.0/CinderiaMilfyCompanion.zip) и положите архив целиком в папку `Mods` в каталоге игры. Из него мод читает спрайты.
 
 - **Вручную.** Извлеките из архива только `CinderiaMilfyCompanion.dll` в `BepInEx\plugins`. Оставьте ZIP в `Mods`.
 - **Через ZIP-загрузчик.** Если загрузчик устанавливает DLL из архива в `Mods`, вторая копия DLL не нужна.
@@ -69,7 +69,7 @@ This is a fan-made mod with no affiliation with the developers of Cinderia.
 
 ### Installation
 
-You need **Cinderia** and **BepInEx**. Download [CinderiaMilfyCompanion.zip](https://github.com/Ikitei/cinderia-milfy-companion/releases/download/v0.1.0/CinderiaMilfyCompanion.zip) and place the intact archive in the `Mods` folder inside the game directory. Milfy loads her sprites from this ZIP.
+You need **Cinderia** and **[BepInEx](https://github.com/BepInEx/BepInEx)**. Download [CinderiaMilfyCompanion.zip](https://github.com/Ikitei/cinderia-milfy-companion/releases/download/v0.1.0/CinderiaMilfyCompanion.zip) and place the intact archive in the `Mods` folder inside the game directory. Milfy loads her sprites from this ZIP.
 
 - **Manual installation.** Extract only `CinderiaMilfyCompanion.dll` to `BepInEx\plugins`. Keep the ZIP in `Mods`.
 - **ZIP loader.** If your loader installs the DLL from the ZIP in `Mods`, skip the manual extraction.
