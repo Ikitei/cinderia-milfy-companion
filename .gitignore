@@ -1,0 +1,13 @@
+bin/
+obj/
+.python-packages/
+__pycache__/
+*.pyc
+*.log
+codex-*-prompt.txt
+classes.txt
+*.txt
+pack/Milfy.vrm
+pack/milfy_sheet.rendered.png
+*.zip
+!/pack/CinderiaMilfyCompanion.zip
