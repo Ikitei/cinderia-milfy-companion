@@ -10,7 +10,7 @@ using UnityEngine.AI;
 
 namespace CinderiaMilfy
 {
-    [BepInPlugin("local.cinderia.milfy", "Cinderia Milfy Companion", "0.1.0")]
+    [BepInPlugin("local.cinderia.milfy", "Cinderia Milfy Companion", "0.1.1")]
     public sealed class Plugin : BaseUnityPlugin
     {
         private GameObject companion;
@@ -23,7 +23,7 @@ namespace CinderiaMilfy
 
         private void Awake()
         {
-            Logger.LogInfo("CinderiaMilfyCompanion 0.1.0: HP 60, damage x2, F7 inventory, F8 handoff");
+            Logger.LogInfo("CinderiaMilfyCompanion 0.1.1: HP 60, damage x2, F7 inventory, F8 handoff");
             try { GameApi.Install(); }
             catch(Exception ex) { Logger.LogWarning("Milfy follow only: "+ex); }
         }
@@ -497,11 +497,13 @@ namespace CinderiaMilfy
                 if (pair.Value == null) continue;
                 var texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
                 if (!texture.LoadImage(pair.Value)) throw new InvalidDataException("Texture2D.LoadImage returned false");
-                texture.filterMode = FilterMode.Point;
+                texture.filterMode = texture.height > 96 ? FilterMode.Bilinear : FilterMode.Point;
                 var frameWidth = texture.height;
+                // Keep the original 96 px / 80 PPU frame size at every resolution.
+                float pixelsPerUnit = frameWidth * (80f / 96f);
                 var count = Mathf.Max(1, texture.width / Mathf.Max(1, frameWidth));
                 var frames = new Sprite[count];
-                for (var index = 0; index < count; index++) frames[index] = Sprite.Create(texture, new Rect(index * frameWidth, 0, frameWidth, texture.height), new Vector2(.5f, 0f), 80f);
+                for (var index = 0; index < count; index++) frames[index] = Sprite.Create(texture, new Rect(index * frameWidth, 0, frameWidth, texture.height), new Vector2(.5f, 0f), pixelsPerUnit);
                 animations[pair.Key.Replace(".png", "")] = frames;
                 log($"Milfy animation loaded {pair.Key}: {count} frames");
             }

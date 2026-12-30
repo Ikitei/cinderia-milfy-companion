@@ -17,9 +17,9 @@ OUT = ROOT / "pack"
 PREVIEW = ROOT / "ref" / "milfy_vrm_preview.png"
 SHEET = OUT / "milfy_sheet.png"
 
-SLOT = 96
+SLOT = 384
 FRAME_COUNT = 8
-SUPERSAMPLE = 3
+SUPERSAMPLE = 2
 RENDER_SIZE = SLOT * SUPERSAMPLE
 TEX_SIZE = 2048
 
@@ -336,9 +336,9 @@ def rasterize(tri_pos, tri_uv, tri_mat, textures, out, depth, sin_a, cos_a, scal
         sx0 = width * 0.5 + (p0[0] * cos_a - p0[2] * sin_a - center_x) * scale
         sx1 = width * 0.5 + (p1[0] * cos_a - p1[2] * sin_a - center_x) * scale
         sx2 = width * 0.5 + (p2[0] * cos_a - p2[2] * sin_a - center_x) * scale
-        sy0 = height - 8.0 - (p0[1] - floor_y) * scale
-        sy1 = height - 8.0 - (p1[1] - floor_y) * scale
-        sy2 = height - 8.0 - (p2[1] - floor_y) * scale
+        sy0 = height - height / 36.0 - (p0[1] - floor_y) * scale
+        sy1 = height - height / 36.0 - (p1[1] - floor_y) * scale
+        sy2 = height - height / 36.0 - (p2[1] - floor_y) * scale
         area = (sx1 - sx0) * (sy2 - sy0) - (sx2 - sx0) * (sy1 - sy0)
         if abs(area) < 0.018:
             continue
@@ -439,7 +439,7 @@ def render_frame(doc, binary, model, textures, kind, phase, scale, floor_y, top_
     # A restrained dark contour makes pale VRM textures read at Cinderia's
     # small sprite size without repainting the actual model.
     alpha = image.getchannel("A")
-    expanded = alpha.filter(ImageFilter.MaxFilter(3))
+    expanded = alpha.filter(ImageFilter.MaxFilter(5))
     outline = Image.new("RGBA", image.size, (39, 30, 55, 185))
     outline.putalpha(expanded.point(lambda value: int(value * 0.72)))
     outlined = Image.new("RGBA", image.size, (0, 0, 0, 0))
@@ -499,8 +499,8 @@ def main():
     # Leave room for the raised hands and hair accessories in cast/hurt.
     warped_height = proportion_height(top_y - floor_y)
     # Keep a few pixels of safety margin for cast/hurt arm poses as well as
-    # the foot baseline, so no frame touches a 96x96 slot edge.
-    scale = (RENDER_SIZE - 28) / warped_height * 0.96
+    # the foot baseline, so no frame touches a 384x384 slot edge.
+    scale = (288 - 28) / warped_height * 0.96 * (RENDER_SIZE / 288.)
     measured_ratio = (1.0 - CHIBI_ANCHOR) * HEAD_Y_SCALE / (warped_height / (top_y - floor_y))
     print(
         f"bind bounds: x={bind_pos[:, 0].min():.3f}..{bind_pos[:, 0].max():.3f} "
@@ -533,8 +533,8 @@ def main():
                     u = j/39
                     a = -1.65 + .97*(i-3) + 1.5*u
                     x,y = 49+41*math.cos(a), 50+23*math.sin(a)
-                    radius = SUPERSAMPLE*(.25+1.5*math.sin(math.pi*u))
-                    x,y = x*SUPERSAMPLE,y*SUPERSAMPLE
+                    radius = (RENDER_SIZE/96)*(.25+1.5*math.sin(math.pi*u))
+                    x,y = x*RENDER_SIZE/96,y*RENDER_SIZE/96
                     draw.ellipse((x-radius,y-radius,x+radius,y+radius),
                                  fill=(255,216+int(38*u),170+int(70*u),int(230*u)))
                 frame.alpha_composite(trail.resize(frame.size,Image.Resampling.LANCZOS))
@@ -554,7 +554,7 @@ def main():
         if kind != "hurt": strip.save(OUT / f"{kind}.png")
         strips[kind] = frames
     # Ignore filter fringes when measuring the front silhouette.
-    neck_row = round((RENDER_SIZE - 8 - CHIBI_ANCHOR * (top_y - floor_y) * BODY_Y_SCALE * scale) / SUPERSAMPLE)
+    neck_row = round((RENDER_SIZE - RENDER_SIZE / 36 - CHIBI_ANCHOR * (top_y - floor_y) * BODY_Y_SCALE * scale) / SUPERSAMPLE)
     mask = strips['idle'][0].getchannel('A').point(lambda a: 255 if a >= 128 else 0)
     _, top, _, bottom = mask.getbbox()
     left, y0, right, y1 = mask.crop((0, 0, SLOT, neck_row)).getbbox()
