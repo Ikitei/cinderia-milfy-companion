@@ -10,7 +10,7 @@ using UnityEngine.AI;
 
 namespace CinderiaMilfy
 {
-    [BepInPlugin("local.cinderia.milfy", "Cinderia Milfy Companion", "0.9.4")]
+    [BepInPlugin("local.cinderia.milfy", "Cinderia Milfy Companion", "0.1.0")]
     public sealed class Plugin : BaseUnityPlugin
     {
         private GameObject companion;
@@ -23,7 +23,7 @@ namespace CinderiaMilfy
 
         private void Awake()
         {
-            Logger.LogInfo("CinderiaMilfyCompanion 0.9.4: HP 60, damage x2, F7 inventory, F8 handoff");
+            Logger.LogInfo("CinderiaMilfyCompanion 0.1.0: HP 60, damage x2, F7 inventory, F8 handoff");
             try { GameApi.Install(); }
             catch(Exception ex) { Logger.LogWarning("Milfy follow only: "+ex); }
         }

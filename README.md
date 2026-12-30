@@ -1,4 +1,8 @@
-# Cinderia Milfy Companion 0.9.4
+# Cinderia Milfy Companion 0.1.0
+
+[Русский](#русский) · [English](#english)
+
+## Русский
 
 Милфи — чиби-компаньон с 2D-спрайтами. В забеге она следует за героем, атакует врагов и уклоняется от ударов. Вне боя она собирает добычу и приносит её герою. Если рюкзак заполнен, Милфи сохраняет предметы и повторяет попытку позже.
 
@@ -6,14 +10,14 @@
 
 ![Милфи в восьми направлениях](ref/milfy_directions_preview.png)
 
-## Что нового в 0.9.4
+### Особенности
 
 - В главном меню Милфи скрыта. После смерти героя она снова появляется рядом с ним, когда он возвращается в игру.
 - Милфи ходит и бегает в восьми направлениях. Когда она останавливается, то продолжает смотреть в сторону движения.
 - Над Милфи видна полоска здоровья. Через 4 секунды после падения она встаёт с полным запасом здоровья (60 HP) и получает секунду неуязвимости.
-- Урон Милфи увеличен вдвое (×2).
+- Множитель урона Милфи — ×2.
 
-## Управление
+### Управление
 
 | Клавиша | Действие |
 | --- | --- |
@@ -21,19 +25,61 @@
 | F8 | Попросить Милфи передать герою доступный предмет вне боя. |
 | F9 | Телепортировать Милфи к герою и выровнять её по его модели. |
 
-## Установка
+### Установка
 
-Понадобятся **Cinderia** и **BepInEx**. Скачайте [CinderiaMilfyCompanion.zip](https://github.com/Ikitei/cinderia-milfy-companion/releases/download/v0.9.4/CinderiaMilfyCompanion.zip) и положите архив целиком в папку `Mods` в каталоге игры. Из него мод читает спрайты.
+Понадобятся **Cinderia** и **BepInEx**. Скачайте [CinderiaMilfyCompanion.zip](https://github.com/Ikitei/cinderia-milfy-companion/releases/download/v0.1.0/CinderiaMilfyCompanion.zip) и положите архив целиком в папку `Mods` в каталоге игры. Из него мод читает спрайты.
 
 - **Вручную.** Извлеките из архива только `CinderiaMilfyCompanion.dll` в `BepInEx\plugins`. Оставьте ZIP в `Mods`.
 - **Через ZIP-загрузчик.** Если загрузчик устанавливает DLL из архива в `Mods`, вторая копия DLL не нужна.
 
-## Превью действий
+### Превью действий
 
 ![Анимации действий Милфи](ref/actions.png)
 
-## Для разработчиков
+### Для разработчиков
 
 В [pack/manifest.json](pack/manifest.json) перечислены все 37 файлов архива. Подробности о механиках есть в [STATUS.md](STATUS.md), о подготовке графики — в [ART_STATUS.md](ART_STATUS.md). Исходная модель Milfy.vrm не распространяется и для игры не требуется.
 
 Код мода распространяется по [лицензии MIT](LICENSE).
+
+---
+
+## English
+
+Milfy is a chibi companion with 2D sprites. During a run, she follows your hero, attacks enemies and dodges hits. Outside combat, she picks up loot and brings it to you. If your backpack is full, she holds on to the items and tries again later.
+
+This is a fan-made mod with no affiliation with the developers of Cinderia.
+
+![Milfy facing eight directions](ref/milfy_directions_preview.png)
+
+### Features
+
+- Milfy stays hidden in the main menu. If your hero dies, she reappears beside them when they return to the game.
+- She walks and runs in eight directions and keeps facing the same way when she stops.
+- A health bar above Milfy shows her HP. When knocked down, she gets back up after four seconds with full health (60 HP) and one second of invulnerability.
+- Milfy has a ×2 damage multiplier.
+
+### Controls
+
+| Key | Action |
+| --- | --- |
+| F7 | Open or close Milfy’s inventory to see her HP, item names and quantities. |
+| F8 | Ask Milfy to hand over an available item outside combat. |
+| F9 | Teleport Milfy to your hero and realign her sprite with the hero’s model. |
+
+### Installation
+
+You need **Cinderia** and **BepInEx**. Download [CinderiaMilfyCompanion.zip](https://github.com/Ikitei/cinderia-milfy-companion/releases/download/v0.1.0/CinderiaMilfyCompanion.zip) and place the intact archive in the `Mods` folder inside the game directory. Milfy loads her sprites from this ZIP.
+
+- **Manual installation.** Extract only `CinderiaMilfyCompanion.dll` to `BepInEx\plugins`. Keep the ZIP in `Mods`.
+- **ZIP loader.** If your loader installs the DLL from the ZIP in `Mods`, skip the manual extraction.
+
+### Action preview
+
+![Milfy’s action animations](ref/actions.png)
+
+### For developers
+
+[pack/manifest.json](pack/manifest.json) lists all 37 files in the archive. See [STATUS.md](STATUS.md) for gameplay details and [ART_STATUS.md](ART_STATUS.md) for the art workflow. Both documents are in Russian. The original Milfy.vrm model is excluded from the package and is not required to play.
+
+The mod code is available under the [MIT License](LICENSE).
